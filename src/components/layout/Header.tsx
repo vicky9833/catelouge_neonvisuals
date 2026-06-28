@@ -19,6 +19,7 @@
 // This is a client component because the mega-menu and mobile drawer own
 // open/closed state and the header listens for scroll to apply elevation.
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
 
 import { EnquiryButton } from "@/components/catalog/EnquiryButton";
@@ -129,35 +130,22 @@ export function Header({
 }
 
 /**
- * Inline brand mark: a stylised gold gift box held in open hands. Acts as a
- * placeholder for a supplied `/logo` asset while keeping the header
- * self-contained and dependency-free.
+ * Brand mark: the Neon Visuals logo served from `public/logo.svg`. Replace that
+ * file with the official logo (keep the same path/filename) to update it
+ * everywhere the header renders. Rendered unoptimized so the SVG is served
+ * as-is without the image optimizer.
  */
 function BrandMark() {
   return (
-    <svg
-      width="28"
-      height="28"
-      viewBox="0 0 32 32"
-      fill="none"
-      aria-hidden="true"
-      className="text-gold"
-    >
-      <rect x="9" y="10" width="14" height="9" rx="1" stroke="currentColor" strokeWidth="1.6" />
-      <path d="M16 10v9" stroke="currentColor" strokeWidth="1.6" />
-      <path
-        d="M16 10c-1.6-2.4-5-2.4-5 0 0 .9.8 1.4 2 1.4M16 10c1.6-2.4 5-2.4 5 0 0 .9-.8 1.4-2 1.4"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M6 21c2 3 5 4 10 4s8-1 10-4"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-    </svg>
+    <Image
+      src="/logo.svg"
+      alt="Neon Visuals"
+      width={32}
+      height={32}
+      priority
+      unoptimized
+      className="h-8 w-8 object-contain"
+    />
   );
 }
 
