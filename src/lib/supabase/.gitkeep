@@ -1,0 +1,2 @@
+# Supabase clients: client.ts (browser anon), server.ts (server anon, RLS-bound),
+# admin.ts (service-role, server-only) — implemented in Task 10.1.
